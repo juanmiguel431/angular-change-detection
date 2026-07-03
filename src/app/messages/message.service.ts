@@ -5,15 +5,14 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class MessagesService {
-  private messages$ = new BehaviorSubject<string[]>([]);
-  private messages: string[] = [];
+  private _messages = new BehaviorSubject<string[]>([]);
+  public readonly messages$ = this._messages.asObservable();
 
-  public subscribe(cb: (messages: string[]) => void) {
-    return this.messages$.subscribe(cb);
+  private get messages() {
+    return this._messages.value;
   }
 
   add(message: string) {
-    this.messages.push(message);
-    this.messages$.next([...this.messages]);
+    this._messages.next([...this.messages, message]);
   }
 }

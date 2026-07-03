@@ -22,7 +22,7 @@ export class MessagesListComponent implements OnInit {
   protected messages: string[] = [];
 
   ngOnInit(): void {
-    const subscription = this.messageService.subscribe(messages => {
+    const subscription = this.messageService.messages$.subscribe(messages => {
       this.messages = messages;
       this.changeDetectorRef.markForCheck();
     });
