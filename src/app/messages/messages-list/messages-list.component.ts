@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  inject,
+  OnInit
+} from '@angular/core';
 import { MessagesService } from '../message.service';
 
 @Component({
@@ -8,12 +15,22 @@ import { MessagesService } from '../message.service';
   styleUrl: './messages-list.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class MessagesListComponent {
+export class MessagesListComponent implements OnInit {
   private messageService = inject(MessagesService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
+  private destroyRef = inject(DestroyRef);
+  protected messages: string[] = [];
 
-  protected messages = computed(() => {
-    return this.messageService.allMessages();
-  });
+  ngOnInit(): void {
+    const subscription = this.messageService.subscribe(messages => {
+      this.messages = messages;
+      this.changeDetectorRef.markForCheck();
+    });
+
+    this.destroyRef.onDestroy(() => {
+      subscription.unsubscribe();
+    });
+  }
 
   get debugOutput() {
     console.log('[MessagesList] "debugOutput" binding re-evaluated.');

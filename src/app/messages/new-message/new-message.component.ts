@@ -20,7 +20,7 @@ export class NewMessageComponent {
   }
 
   onSubmit() {
-    this.messageService.addMessage(this.enteredText());
+    this.messageService.add(this.enteredText());
     this.enteredText.set('');
   }
 }
