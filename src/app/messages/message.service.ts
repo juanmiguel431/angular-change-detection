@@ -5,7 +5,7 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class MessagesService {
-  private _messages = new BehaviorSubject<string[]>([]);
+  private readonly _messages = new BehaviorSubject<string[]>([]);
   public readonly messages$ = this._messages.asObservable();
 
   private get messages() {
